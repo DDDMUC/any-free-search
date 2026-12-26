@@ -1,9 +1,12 @@
 {
 	"name": "any-free-search",
-	"version": "0.1.0",
+	"version": "0.0.1",
 	"description": "Multi-engine web search, fetch, academic lookup, and diagnostics plugin for Pi Roam with native UI, ported from DDDMUC/dsh-free-search.",
 	"type": "module",
 	"license": "SEE LICENSE IN LICENSE",
+	"publishConfig": {
+		"access": "public"
+	},
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/DDDMUC/any-free-search.git"
