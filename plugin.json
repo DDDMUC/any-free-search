@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "local.free-search",
+	"version": "0.1.0",
+	"title": "Free Search",
+	"description": "Multi-engine web search, fetch, academic lookup, and diagnostics ported from dsh-free-search with settings and session panel UI.",
+	"icon": "search",
+	"requires": ["pi.harness"]
+}

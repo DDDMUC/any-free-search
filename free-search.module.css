@@ -1,0 +1,297 @@
+.root {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 16px;
+	max-width: 960px;
+	width: 100%;
+	box-sizing: border-box;
+	color: var(--foreground, inherit);
+}
+
+.paneRoot {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 12px;
+	height: 100%;
+	overflow-y: auto;
+	box-sizing: border-box;
+}
+
+.header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.titleGroup {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.tabs {
+	display: flex;
+	gap: 6px;
+	border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+	padding-bottom: 8px;
+	flex-wrap: wrap;
+}
+
+.tab {
+	appearance: none;
+	border: 1px solid transparent;
+	background: transparent;
+	color: inherit;
+	padding: 6px 12px;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	opacity: 0.72;
+}
+
+.tab:hover {
+	opacity: 1;
+	background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.tabActive {
+	opacity: 1;
+	background: color-mix(in srgb, currentColor 10%, transparent);
+	border-color: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.card {
+	border: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+	border-radius: 10px;
+	padding: 12px 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	background: color-mix(in srgb, currentColor 2%, transparent);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	gap: 10px;
+}
+
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.label {
+	font-size: 12px;
+	font-weight: 500;
+	opacity: 0.78;
+}
+
+.control {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 6px 9px;
+	border-radius: 7px;
+	border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	background: var(--background, transparent);
+	color: inherit;
+	font: inherit;
+	font-size: 13px;
+}
+
+.note {
+	font-size: 12px;
+	opacity: 0.68;
+	margin: 0;
+}
+
+.sectionTitle {
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	opacity: 0.72;
+	margin: 6px 0 4px;
+}
+
+.chipGrid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 9px;
+	border-radius: 999px;
+	border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+	background: color-mix(in srgb, currentColor 4%, transparent);
+	color: inherit;
+	font-size: 12px;
+	cursor: pointer;
+	user-select: none;
+}
+
+.chipOff {
+	opacity: 0.5;
+	text-decoration: line-through;
+	border-style: dashed;
+}
+
+.chipBadge {
+	font-size: 10px;
+	opacity: 0.65;
+	text-transform: uppercase;
+}
+
+.keyRow {
+	display: grid;
+	grid-template-columns: 185px 100px 1fr auto;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 0;
+	border-bottom: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.keyRow:last-child {
+	border-bottom: none;
+}
+
+@media (max-width: 680px) {
+	.keyRow {
+		grid-template-columns: 1fr;
+		gap: 4px;
+	}
+}
+
+.badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 2px 7px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 500;
+	border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.badgeOk {
+	background: color-mix(in srgb, #16a34a 18%, transparent);
+	border-color: color-mix(in srgb, #16a34a 45%, transparent);
+}
+
+.badgeWarn {
+	background: color-mix(in srgb, #d97706 16%, transparent);
+	border-color: color-mix(in srgb, #d97706 42%, transparent);
+}
+
+.badgeErr {
+	background: color-mix(in srgb, #dc2626 16%, transparent);
+	border-color: color-mix(in srgb, #dc2626 42%, transparent);
+}
+
+.badgeMuted {
+	opacity: 0.65;
+}
+
+.row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.activityItem {
+	border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+	border-radius: 8px;
+	padding: 8px 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.activityMeta {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+	font-size: 11px;
+	opacity: 0.72;
+}
+
+.activityTarget {
+	font-size: 13px;
+	font-weight: 500;
+	word-break: break-word;
+}
+
+.activityPreview {
+	font-size: 12px;
+	opacity: 0.76;
+	word-break: break-word;
+	white-space: pre-wrap;
+}
+
+.pre {
+	margin: 0;
+	padding: 10px;
+	border-radius: 8px;
+	border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+	background: color-mix(in srgb, currentColor 4%, transparent);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 12px;
+	line-height: 1.45;
+	white-space: pre-wrap;
+	word-break: break-word;
+	max-height: 460px;
+	overflow: auto;
+}
+
+.statusOk {
+	font-size: 12px;
+	color: #16a34a;
+}
+
+.mono {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 12px;
+}
+
+.starBar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	padding: 10px 14px;
+	border-radius: 10px;
+	border: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+	background: color-mix(in srgb, currentColor 3%, transparent);
+	font-size: 12px;
+}
+
+.starLink {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 5px 11px;
+	border-radius: 999px;
+	border: 1px solid color-mix(in srgb, #f59e0b 55%, transparent);
+	background: color-mix(in srgb, #f59e0b 14%, transparent);
+	color: inherit;
+	text-decoration: none;
+	font-size: 12px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.starLink:hover {
+	background: color-mix(in srgb, #f59e0b 24%, transparent);
+}
