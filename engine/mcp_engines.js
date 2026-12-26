@@ -7,21 +7,80 @@ import { ALL_ENGINES, KEY_REQUIRED_ENGINES, SETUP_REQUIRED_ENGINES } from "./eng
 import { SERP_ENGINE_IDS } from "./serp_meta.js";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { listTopLevelPackages, loadExternalEngine, normalizeEngineResult, searchContext } from "./external_engines.js";
 import { proxyFetch } from "./proxy_fetch.js";
 
 // Static module map for Chord-bundled Pi Roam plugin scripts (no dynamic import).
+import * as __mod_bing from "./engines/bing.js";
+import * as __mod_ddg from "./engines/ddg.js";
+import * as __mod_ddg_lite from "./engines/ddg-lite.js";
+import * as __mod_anysearch from "./engines/anysearch.js";
+import * as __mod_searxng from "./engines/searxng.js";
+import * as __mod_exa from "./engines/exa.js";
+import * as __mod_tavily from "./engines/tavily.js";
+import * as __mod_keenable from "./engines/keenable.js";
+import * as __mod_firecrawl from "./engines/firecrawl.js";
+import * as __mod_parallel from "./engines/parallel.js";
+import * as __mod_you from "./engines/you.js";
+import * as __mod_google from "./engines/google.js";
+import * as __mod_metaso from "./engines/metaso.js";
+import * as __mod_yandex from "./engines/yandex.js";
+import * as __mod_yuanbao from "./engines/yuanbao.js";
+import * as __mod_deepseek_tools from "./engines/deepseek-tools.js";
+import * as __mod_zhipu from "./engines/zhipu.js";
+import * as __mod_perplexity from "./engines/perplexity.js";
+import * as __mod_serpbase from "./engines/serpbase.js";
+import * as __mod_serper from "./engines/serper.js";
+import * as __mod_serply from "./engines/serply.js";
+import * as __mod_doubao from "./engines/doubao.js";
+import * as __mod_zhihu_global from "./engines/zhihu_global.js";
+import * as __mod_zhihu_site from "./engines/zhihu_site.js";
+import * as __mod_specstream from "./engines/specstream.js";
+import * as __mod_tapline from "./engines/tapline.js";
+import * as __mod_searchapi from "./engines/searchapi.js";
+import * as __mod_serpapi from "./engines/serpapi.js";
+import * as __mod_deepseek_official from "./engines/deepseek-official.js";
+import * as __mod_degoog from "./engines/degoog.js";
+import * as __mod_agy from "./agy.js";
+import * as __mod_serp from "./serp_engines.js";
 
 const ENGINE_MODULES = {
-
+  bing: __mod_bing,
+  ddg: __mod_ddg,
+  "ddg-lite": __mod_ddg_lite,
+  anysearch: __mod_anysearch,
+  searxng: __mod_searxng,
+  exa: __mod_exa,
+  tavily: __mod_tavily,
+  keenable: __mod_keenable,
+  firecrawl: __mod_firecrawl,
+  parallel: __mod_parallel,
+  you: __mod_you,
+  google: __mod_google,
+  metaso: __mod_metaso,
+  yandex: __mod_yandex,
+  yuanbao: __mod_yuanbao,
+  "deepseek-tools": __mod_deepseek_tools,
+  zhipu: __mod_zhipu,
+  perplexity: __mod_perplexity,
+  serpbase: __mod_serpbase,
+  serper: __mod_serper,
+  serply: __mod_serply,
+  doubao: __mod_doubao,
+  zhihu_global: __mod_zhihu_global,
+  zhihu_site: __mod_zhihu_site,
+  specstream: __mod_specstream,
+  tapline: __mod_tapline,
+  searchapi: __mod_searchapi,
+  serpapi: __mod_serpapi,
+  "deepseek-official": __mod_deepseek_official,
+  degoog: __mod_degoog,
+  agy: __mod_agy,
+  serp: __mod_serp,
 };
 function loadModule(key) {
   return Promise.resolve(ENGINE_MODULES[key]);
 }
-  return cached;
-}
-
 const BASE_MCP_ENGINE_IDS = ["auto", ...ALL_ENGINES.filter((id) => !SERP_ENGINE_IDS.includes(id))];
 
 export const MCP_ENGINE_IDS = ["auto", ...ALL_ENGINES];
