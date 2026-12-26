@@ -11,47 +11,14 @@ import { fileURLToPath } from "node:url";
 import { listTopLevelPackages, loadExternalEngine, normalizeEngineResult, searchContext } from "./external_engines.js";
 import { proxyFetch } from "./proxy_fetch.js";
 
-const moduleCache = new Map();
-const ENGINE_LOADERS = {
-  bing: () => import("./engines/bing.js"),
-  ddg: () => import("./engines/ddg.js"),
-  "ddg-lite": () => import("./engines/ddg-lite.js"),
-  anysearch: () => import("./engines/anysearch.js"),
-  searxng: () => import("./engines/searxng.js"),
-  exa: () => import("./engines/exa.js"),
-  tavily: () => import("./engines/tavily.js"),
-  keenable: () => import("./engines/keenable.js"),
-  firecrawl: () => import("./engines/firecrawl.js"),
-  parallel: () => import("./engines/parallel.js"),
-  you: () => import("./engines/you.js"),
-  google: () => import("./engines/google.js"),
-  metaso: () => import("./engines/metaso.js"),
-  yandex: () => import("./engines/yandex.js"),
-  yuanbao: () => import("./engines/yuanbao.js"),
-  "deepseek-tools": () => import("./engines/deepseek-tools.js"),
-  zhipu: () => import("./engines/zhipu.js"),
-  perplexity: () => import("./engines/perplexity.js"),
-  serpbase: () => import("./engines/serpbase.js"),
-  serper: () => import("./engines/serper.js"),
-  serply: () => import("./engines/serply.js"),
-  doubao: () => import("./engines/doubao.js"),
-  zhihu_global: () => import("./engines/zhihu_global.js"),
-  zhihu_site: () => import("./engines/zhihu_site.js"),
-  specstream: () => import("./engines/specstream.js"),
-  tapline: () => import("./engines/tapline.js"),
-  searchapi: () => import("./engines/searchapi.js"),
-  serpapi: () => import("./engines/serpapi.js"),
-  "deepseek-official": () => import("./engines/deepseek-official.js"),
-  degoog: () => import("./engines/degoog.js"),
-  agy: () => import("./agy.js"),
-  serp: () => import("./serp_engines.js"),
+// Static module map for Chord-bundled Pi Roam plugin scripts (no dynamic import).
+
+const ENGINE_MODULES = {
+
 };
 function loadModule(key) {
-  let cached = moduleCache.get(key);
-  if (!cached) {
-    cached = ENGINE_LOADERS[key]();
-    moduleCache.set(key, cached);
-  }
+  return Promise.resolve(ENGINE_MODULES[key]);
+}
   return cached;
 }
 
