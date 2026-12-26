@@ -63,8 +63,9 @@ export function createNetGuard({ allowedCidrs = [], resolve, proxyFor, cache = n
     const port = target.port ? Number(target.port) : target.protocol === "https:" ? 443 : 80;
     const agent = proxy ? proxySelector(target.toString(), { cache: routeCache }) : null;
     // A tunnel proxy resolves the hostname itself, so the transport `lookup`
-    // hook never runs. Validate the host here before opening the tunnel.
-    if (agent) await checkHost(host);
+    // hook never runs. When `resolve` was customized, still validate against the
+    // real DNS via `safeLookup`; otherwise `assertUrl` above already did.
+    if (agent && typeof resolve === "function") await checkHost(host);
     return { target, host, port, agent, lookup: safeLookup };
   }
 
