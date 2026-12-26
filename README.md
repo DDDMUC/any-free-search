@@ -16,7 +16,7 @@ Powered by the standalone headless engine layer from [**DDDMUC/dsh-free-search**
 - **原生 UI**：
   - **应用页 / 全局设置 → Free Search**：4 个标签页
     - **引擎与路由**：默认引擎、安全搜索、最大结果数、抓取超时、代理覆盖、全局禁用引擎开关
-    - **API 密钥**：29 个环境变量槽位，密钥仅保存在服务端，绝不回传浏览器或 Worker
+    - **API 密钥**：30 个环境变量槽位（由 `engine/engine_meta.js` 唯一派生），密钥仅保存在服务端，绝不回传浏览器或 Worker
     - **测试与诊断**：在线测试搜索延迟与结果，一键运行 `doctor` 诊断
     - **搜索动态**：查看最近 100 条调用记录并支持清空
   - **会话右侧栏面板（`+` → `Free Search`）**：查看当前会话/全部搜索动态，临时排除当前会话的搜索引擎

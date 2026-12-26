@@ -20,15 +20,17 @@ function bareHost(hostname) {
   return String(hostname ?? "").replace(/^\[/, "").replace(/\]$/, "").replace(/\.$/, "");
 }
 
-export function createNetGuard({ allowedCidrs = [], resolve, proxyFor, cache = new Map() } = {}) {
+export function createNetGuard({ allowedCidrs = [], resolve, proxyFor, cache = new Map(), dnsCacheTtlMs } = {}) {
   const allowed = Array.isArray(allowedCidrs) ? [...allowedCidrs] : [];
-  const safeLookup = makeSafeLookup(allowed);
+  const lookupOptions = dnsCacheTtlMs === undefined ? undefined : { cacheTtlMs: dnsCacheTtlMs };
+  const safeLookup = makeSafeLookup(allowed, lookupOptions);
   const proxySelector = typeof proxyFor === "function" ? proxyFor : (url, options) => agentForUrl(url, options);
 
   const assertUrl = (rawUrl, options = {}) =>
     assertPublicUrl(rawUrl, {
       allowedCidrs: allowed,
       ...(typeof resolve === "function" ? { lookup: resolve } : {}),
+      ...(dnsCacheTtlMs === undefined ? {} : { cacheTtlMs: dnsCacheTtlMs }),
       ...options,
     });
 
